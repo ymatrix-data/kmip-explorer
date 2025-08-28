@@ -15,6 +15,7 @@
 package main
 
 import (
+	"crypto/tls"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -103,6 +104,9 @@ func newClient() *kmipclient.Client {
 		kmipclient.WithClientCertFiles(*cert, *key),
 		kmipclient.WithMiddlewares(middlewares...),
 		kmipclient.WithTlsCipherSuiteNames(ciphers...),
+		kmipclient.WithTlsConfig(&tls.Config{
+			InsecureSkipVerify: true,
+		}),
 	)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "ERROR:", err)
